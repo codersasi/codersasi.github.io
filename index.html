@@ -758,8 +758,8 @@
                     <p>
                         From a 63.4% baseline to ~75% execution accuracy on BIRD mini-dev, validated across three open-weight model
                         families (Qwen3, Gemma 4 and DeepSeek) with no fine-tuning &mdash; and the ensemble, the LLM judge
-                        and the multi-agent setup were <em>removed</em> on the way up. The write-up below covers the
-                        climb to ~72%; the rest came from the same discipline applied for longer.
+                        and the multi-agent setup were <em>removed</em> on the way up. The write-up below walks
+                        through the climb from 63% to ~72%.
                     </p>
                     <div class="metric-row">
                         <div class="metric">
@@ -913,7 +913,11 @@
                         and metadata. Generation doesn't mean no control: the ontology has a full lifecycle (validation,
                         review and versioned updates), and teams can start from industry-standard ontology options
                         instead of a blank slate. That semantic model is the shared
-                        context the other data agents retrieve from via GraphRAG.
+                        context the other data agents retrieve from via GraphRAG. Just as important is how it reaches
+                        users: instead of building yet another data platform that reads semantic metadata &mdash; and
+                        leaves users tracking and managing a separate semantic layer &mdash; we present the semantic layer
+                        <strong>directly to the AI agents</strong>, so its value shows up inside the agent workflows people
+                        already use.
                     </p>
                 </div>
 
@@ -1280,7 +1284,7 @@
                     <span class="blog-date">Sep 2026</span>
                 </div>
                 <h3>Chasing the Last Few Points: What 50+ BIRD Runs Taught Me About NL-to-SQL Accuracy</h3>
-                <p>Taking a hybrid-retrieval text-to-SQL pipeline from 63% to ~72% execution accuracy with open-weight Gemma 4 and Qwen3 models (since updated: ~75% on BIRD mini-dev, validated on Qwen3, Gemma 4 and DeepSeek): noise floors, prompt bugs, and why ensembles and LLM judges didn't pay.</p>
+                <p>Taking a hybrid-retrieval text-to-SQL pipeline from 63% to ~72% execution accuracy with open-weight Gemma 4 and Qwen3 models (latest validated result: ~75% on BIRD mini-dev across Qwen3, Gemma 4 and DeepSeek): noise floors, prompt bugs, and why ensembles and LLM judges didn't pay.</p>
                 <span class="blog-read-more">
                     Read article
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
