@@ -456,6 +456,69 @@
         }
         .blog-card:hover .blog-read-more { gap: 10px; }
 
+        /* Featured article (hero banner + featured blog card) */
+        .featured-article {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-top: 48px;
+            padding: 22px 28px;
+            max-width: 900px;
+            background: var(--accent-bg);
+            border: 1px solid var(--gray-200);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.25s;
+        }
+        .featured-article:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 30px rgba(45,106,143,0.12);
+            transform: translateY(-2px);
+        }
+        .featured-kicker {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .featured-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--dark);
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+        .featured-desc {
+            font-size: 0.9rem;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+        .featured-cta {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+        .featured-article:hover .featured-cta { gap: 10px; }
+        .blog-card.blog-card-featured {
+            grid-column: 1 / -1;
+            border-left: 4px solid var(--primary);
+            background: linear-gradient(0deg, var(--white), var(--accent-bg));
+        }
+        .blog-card-featured h3 { font-size: 1.3rem; }
+        .blog-card-featured p { font-size: 0.95rem; max-width: 820px; }
+        @media (max-width: 768px) {
+            .featured-article { flex-direction: column; align-items: flex-start; gap: 12px; }
+        }
+
         /* Footer */
         footer {
             padding: 48px 24px;
@@ -585,6 +648,14 @@
             Resume
         </a>
     </div>
+    <a href="blog/nl-to-sql-bird-findings.html" class="featured-article">
+        <div>
+            <div class="featured-kicker">Featured write-up &middot; NL-to-SQL benchmarking</div>
+            <div class="featured-title">Chasing the Last Few Points: What 50+ BIRD Runs Taught Me About NL-to-SQL Accuracy</div>
+            <div class="featured-desc">Eight findings from 50+ full benchmark runs with open-weight models: noise floors, retrieval, prompts as code, and why ensembles and LLM judges didn't pay.</div>
+        </div>
+        <span class="featured-cta">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a>
 </section>
 
 <!-- Work / Case Studies -->
@@ -1203,9 +1274,9 @@
         </p>
         <div class="blog-grid">
 
-            <a href="blog/nl-to-sql-bird-findings.html" class="blog-card fade-in">
+            <a href="blog/nl-to-sql-bird-findings.html" class="blog-card blog-card-featured fade-in">
                 <div class="blog-meta">
-                    <span class="blog-platform">On this site</span>
+                    <span class="blog-platform">Featured &middot; On this site</span>
                     <span class="blog-date">Sep 2026</span>
                 </div>
                 <h3>Chasing the Last Few Points: What 50+ BIRD Runs Taught Me About NL-to-SQL Accuracy</h3>
