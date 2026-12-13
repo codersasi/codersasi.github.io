@@ -567,7 +567,7 @@
     <div class="hero-label">Sasidhar Chintapalli</div>
     <h1>I build systems that solve <span>messy</span> data problems.</h1>
     <p class="hero-subtitle">
-        Seventeen years of designing distributed data platforms, AI-powered applications, and the
+        Eighteen years of designing distributed data platforms, AI-powered applications, and the
         unglamorous plumbing in between. This site isn't a résumé &mdash; it's a set of problems
         I picked up, how I thought about them, and what I'd do differently now.
     </p>
@@ -685,21 +685,23 @@
                 <div class="detail-block">
                     <h4>Outcome</h4>
                     <p>
-                        About 8 points in two months with Gemma 4 and Qwen3, no fine-tuning &mdash; and the ensemble,
-                        the LLM judge and the multi-agent setup were <em>removed</em> on the way up.
+                        From a 63.4% baseline to ~75% execution accuracy, validated across three open-weight model
+                        families (Qwen3, Gemma 4 and DeepSeek) with no fine-tuning &mdash; and the ensemble, the LLM judge
+                        and the multi-agent setup were <em>removed</em> on the way up. The write-up below covers the
+                        climb to ~72%; the rest came from the same discipline applied for longer.
                     </p>
                     <div class="metric-row">
                         <div class="metric">
-                            <span class="metric-value">71.4%</span>
-                            <span class="metric-label">BIRD mini-dev, 4-run mean</span>
+                            <span class="metric-value">~75%</span>
+                            <span class="metric-label">BIRD execution accuracy (EX)</span>
                         </div>
                         <div class="metric">
-                            <span class="metric-value">72.6%</span>
-                            <span class="metric-label">Best single run</span>
+                            <span class="metric-value">63.4%</span>
+                            <span class="metric-label">Starting baseline</span>
                         </div>
                         <div class="metric">
-                            <span class="metric-value">70.9%</span>
-                            <span class="metric-label">Full BIRD dev (1,534 q)</span>
+                            <span class="metric-value">3</span>
+                            <span class="metric-label">Open-weight model families</span>
                         </div>
                     </div>
                 </div>
@@ -729,17 +731,18 @@
                 <span class="case-tag">LLM Evaluation</span>
                 <span class="case-tag">Gemma 4</span>
                 <span class="case-tag">Qwen3</span>
+                <span class="case-tag">DeepSeek</span>
             </div>
         </div>
 
-        <!-- CASE STUDY 02: Relationship Discovery -->
+        <!-- CASE STUDY 02: Agentic Discovery & Semantic Modeling -->
         <div class="case-study fade-in">
             <div class="case-header">
                 <span class="case-number">CASE 02</span>
                 <span class="case-badge badge-current">Current</span>
             </div>
-            <h3>An AI agent that discovers relationships across messy enterprise schemas</h3>
-            <p class="case-tagline">Because context is what makes LLMs useful on your data &mdash; and context lives in the joins.</p>
+            <h3>Agentic data discovery and semantic modeling for an enterprise knowledge graph</h3>
+            <p class="case-tagline">Because context is what makes agents useful on your data &mdash; and context lives in the joins, the documents and the vocabulary.</p>
 
             <div class="diagram-wrap">
                 <svg viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg">
@@ -763,10 +766,10 @@
                     <text class="diag-small" x="390" y="93" text-anchor="middle">amount, order_date</text>
 
                     <rect class="diag-box" x="570" y="20" width="180" height="92" rx="10"/>
-                    <text class="diag-label" x="660" y="48" text-anchor="middle">products</text>
+                    <text class="diag-label" x="660" y="48" text-anchor="middle">documents</text>
                     <line x1="590" y1="58" x2="730" y2="58" stroke="#d1d5db" stroke-width="1"/>
-                    <text class="diag-small" x="660" y="76" text-anchor="middle">sku, name, price</text>
-                    <text class="diag-small" x="660" y="93" text-anchor="middle">category, vendor</text>
+                    <text class="diag-small" x="660" y="76" text-anchor="middle">policies, contracts</text>
+                    <text class="diag-small" x="660" y="93" text-anchor="middle">wikis, tickets, PDFs</text>
 
                     <!-- Hand-drawn arrows from tables to agent -->
                     <path class="diag-arrow" d="M 120 112 C 120 160, 240 180, 300 215" marker-end="url(#arr1)"/>
@@ -775,23 +778,23 @@
 
                     <!-- Agent box -->
                     <rect class="diag-box-dark" x="260" y="200" width="260" height="90" rx="12"/>
-                    <text class="diag-label-white" x="390" y="232" text-anchor="middle">LangGraph Agent</text>
-                    <text class="diag-small-light" x="390" y="255" text-anchor="middle">schema walker • FK inference</text>
-                    <text class="diag-small-light" x="390" y="272" text-anchor="middle">semantic edge proposer</text>
+                    <text class="diag-label-white" x="390" y="232" text-anchor="middle">Data Discovery Agent</text>
+                    <text class="diag-small-light" x="390" y="255" text-anchor="middle">schema walker • entity &amp; FK inference</text>
+                    <text class="diag-small-light" x="390" y="272" text-anchor="middle">ontology / taxonomy mapping</text>
 
                     <!-- Annotation -->
-                    <text class="diag-note" x="545" y="245">walks metadata</text>
+                    <text class="diag-note" x="545" y="245">walks metadata + text</text>
                     <path class="diag-arrow-dashed" d="M 540 240 Q 535 232 525 232"/>
 
                     <!-- Output: relationship graph -->
                     <path class="diag-arrow" d="M 390 290 L 390 330" marker-end="url(#arr1)"/>
 
                     <rect class="diag-box-fill" x="140" y="330" width="500" height="78" rx="10"/>
-                    <text class="diag-label" x="390" y="358" text-anchor="middle">Knowledge Graph of Relationships</text>
-                    <text class="diag-small" x="390" y="380" text-anchor="middle">customers → orders (cust_ref = id)  •  orders → products (sku)</text>
-                    <text class="diag-small" x="390" y="397" text-anchor="middle">used downstream for context assembly &amp; GraphRAG retrieval</text>
+                    <text class="diag-label" x="390" y="358" text-anchor="middle">Semantic Model / Knowledge Graph</text>
+                    <text class="diag-small" x="390" y="380" text-anchor="middle">entities • relationships • terms → ontology / taxonomy</text>
+                    <text class="diag-small" x="390" y="397" text-anchor="middle">shared context for the engineering, analyst &amp; orchestrator agents</text>
                 </svg>
-                <div class="diagram-caption">agent reads the schema, returns the graph you wish someone had documented</div>
+                <div class="diagram-caption">agents read the schemas and the documents, and return the semantic model you wish someone had documented</div>
             </div>
 
             <div class="case-details">
@@ -802,7 +805,9 @@
                         and tribal knowledge living in the heads of people who left the company two reorgs ago. To answer
                         any non-trivial question with an LLM, you first need to know which tables belong together and
                         <em>how</em> &mdash; otherwise you're stuffing irrelevant context into a prompt and praying. Manually
-                        mapping this is brittle, doesn't scale, and rots the moment a schema changes.
+                        mapping this is brittle, doesn't scale, and rots the moment a schema changes. Half the meaning
+                        isn't in the tables at all: it's in policies, contracts and wikis that use a different vocabulary
+                        for the same business entities.
                     </p>
                 </div>
 
@@ -815,40 +820,46 @@
                         sample values &mdash; rejected because semantic similarity ≠ an actual join key, and precision suffers.
                         <strong>Three</strong>: an agentic walker that combines metadata signals (column names, types,
                         cardinality, sample overlap) with LLM reasoning on narrow, bounded slices &mdash; this is what I picked.
-                        It lets the model make scoped inferences without drowning in context.
+                        It lets the model make scoped inferences without drowning in context. The second decision was
+                        to anchor everything to an <strong>ontology and taxonomy</strong> rather than a loose bag of
+                        edges, so a &ldquo;customer&rdquo; discovered in a table and one extracted from a document resolve
+                        to the same concept.
                     </p>
                 </div>
 
                 <div class="detail-block">
                     <h4>Solution</h4>
                     <p>
-                        A LangGraph-based agent orchestration with specialized nodes: a schema walker that crawls the
-                        metadata catalog, a candidate proposer that flags potential joins using heuristics plus LLM scoring,
-                        a validator that checks sample overlap before committing, and a graph writer that emits edges into a
-                        knowledge graph. The output feeds a GraphRAG retrieval layer that downstream agents use for context
-                        assembly when answering questions on enterprise data.
+                        A discovery process that runs across both worlds. On structured data, a schema walker crawls the
+                        metadata catalog, a candidate proposer flags entities and joins using heuristics plus LLM scoring,
+                        and a validator checks sample overlap before committing. On unstructured data, extraction pulls
+                        entities, relationships and business terms out of documents. Both feed a semantic modeling step
+                        that maps findings onto the ontology/taxonomy and resolves duplicates, then writes the result into
+                        a knowledge graph alongside vector embeddings and metadata. That semantic model is the shared
+                        context the other data agents retrieve from via GraphRAG.
                     </p>
                 </div>
 
                 <div class="detail-block">
                     <h4>Outcome</h4>
                     <p>
-                        Currently in active development as part of the AI-Native Data Layer I'm building at Uniphore. Early
-                        results on internal benchmarks show the discovered graph meaningfully improves retrieval precision
-                        over naive semantic search, but I want to be honest: it's too early for production numbers I'd stand
-                        behind publicly. I'll update this section when there's something real to report.
+                        Part of a broader shift I've been driving at Uniphore: four data agents that began life as AI
+                        workflows. The Discovery, Engineering and Analyst agents are now fully agentic; the Orchestrator
+                        still runs as an AI workflow that generates data workflows. The work is now in front of customers through POCs and technical
+                        engagements, and I've worked across teams to grow adoption of the data agents inside and outside
+                        the company. Customer specifics stay confidential, so no numbers here.
                     </p>
                     <div class="metric-row">
                         <div class="metric">
                             <span class="metric-value">4</span>
-                            <span class="metric-label">Agent types</span>
+                            <span class="metric-label">Data agents</span>
                         </div>
                         <div class="metric">
-                            <span class="metric-value">5</span>
-                            <span class="metric-label">Platform layers</span>
+                            <span class="metric-value">3</span>
+                            <span class="metric-label">Fully agentified</span>
                         </div>
                         <div class="metric" style="justify-content: center;">
-                            <span class="metric-note">&ldquo;production numbers coming&rdquo;</span>
+                            <span class="metric-note">&ldquo;customer POCs: details confidential&rdquo;</span>
                         </div>
                     </div>
                 </div>
@@ -870,8 +881,11 @@
                 <span class="case-tag">GraphRAG</span>
                 <span class="case-tag">Agentic AI</span>
                 <span class="case-tag">Knowledge Graph</span>
+                <span class="case-tag">Semantic Modeling</span>
+                <span class="case-tag">Ontology</span>
+                <span class="case-tag">Taxonomy</span>
                 <span class="case-tag">Schema Inference</span>
-                <span class="case-tag">LLMs</span>
+                <span class="case-tag">Unstructured Data</span>
             </div>
         </div>
 
