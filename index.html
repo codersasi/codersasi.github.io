@@ -780,7 +780,7 @@
                     <rect class="diag-box-dark" x="260" y="200" width="260" height="90" rx="12"/>
                     <text class="diag-label-white" x="390" y="232" text-anchor="middle">Data Discovery Agent</text>
                     <text class="diag-small-light" x="390" y="255" text-anchor="middle">schema walker • entity &amp; FK inference</text>
-                    <text class="diag-small-light" x="390" y="272" text-anchor="middle">ontology / taxonomy mapping</text>
+                    <text class="diag-small-light" x="390" y="272" text-anchor="middle">KPI-driven ontology generation</text>
 
                     <!-- Annotation -->
                     <text class="diag-note" x="545" y="245">walks metadata + text</text>
@@ -823,7 +823,10 @@
                         It lets the model make scoped inferences without drowning in context. The second decision was
                         to anchor everything to an <strong>ontology and taxonomy</strong> rather than a loose bag of
                         edges, so a &ldquo;customer&rdquo; discovered in a table and one extracted from a document resolve
-                        to the same concept.
+                        to the same concept. The third was where that ontology comes from. Waiting for customers to hand
+                        over a curated ontology makes every deployment depend on scarce domain experts, so we went
+                        <strong>AI-first</strong>: agents generate the ontology from the business KPIs it has to serve,
+                        and people review it instead of writing it from scratch.
                     </p>
                 </div>
 
@@ -833,9 +836,12 @@
                         A discovery process that runs across both worlds. On structured data, a schema walker crawls the
                         metadata catalog, a candidate proposer flags entities and joins using heuristics plus LLM scoring,
                         and a validator checks sample overlap before committing. On unstructured data, extraction pulls
-                        entities, relationships and business terms out of documents. Both feed a semantic modeling step
-                        that maps findings onto the ontology/taxonomy and resolves duplicates, then writes the result into
-                        a knowledge graph alongside vector embeddings and metadata. That semantic model is the shared
+                        entities, relationships and business terms out of documents. Both feed an agent-driven semantic
+                        modeling step that generates a <strong>KPI-driven ontology/taxonomy</strong>, maps findings onto it
+                        and resolves duplicates, then writes the result into a knowledge graph alongside vector embeddings
+                        and metadata. Generation doesn't mean no control: the ontology has a full lifecycle (validation,
+                        review and versioned updates), and teams can start from industry-standard ontology options
+                        instead of a blank slate. That semantic model is the shared
                         context the other data agents retrieve from via GraphRAG.
                     </p>
                 </div>
@@ -845,7 +851,7 @@
                     <p>
                         Part of a broader shift I've been driving at Uniphore: four data agents that began life as AI
                         workflows. The Discovery, Engineering and Analyst agents are now fully agentic; the Orchestrator
-                        still runs as an AI workflow that generates data workflows. The work is now in front of customers through POCs and technical
+                        still runs as an AI workflow that generates data workflows. The AI-first semantic modeling is showing good results with the agents, and the work is now in front of customers through POCs and technical
                         engagements, and I've worked across teams to grow adoption of the data agents inside and outside
                         the company. Customer specifics stay confidential, so no numbers here.
                     </p>
@@ -882,7 +888,7 @@
                 <span class="case-tag">Agentic AI</span>
                 <span class="case-tag">Knowledge Graph</span>
                 <span class="case-tag">Semantic Modeling</span>
-                <span class="case-tag">Ontology</span>
+                <span class="case-tag">Ontology Generation</span>
                 <span class="case-tag">Taxonomy</span>
                 <span class="case-tag">Schema Inference</span>
                 <span class="case-tag">Unstructured Data</span>
