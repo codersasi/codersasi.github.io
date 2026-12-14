@@ -1,1405 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sasidhar Chintapalli | SC</title>
-    <meta name="description" content="Sasidhar Chintapalli - Problems I've solved building data platforms and AI-powered applications.">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #2d6a8f;
-            --primary-light: #3a8bc2;
-            --primary-dark: #1e4d6b;
-            --dark: #0f172a;
-            --dark-soft: #1e293b;
-            --gray-700: #374151;
-            --gray-500: #6b7280;
-            --gray-400: #9ca3af;
-            --gray-300: #d1d5db;
-            --gray-200: #e5e7eb;
-            --gray-100: #f3f4f6;
-            --gray-50: #f9fafb;
-            --white: #ffffff;
-            --accent-bg: #eef6fb;
-            --accent-warm: #fef7ed;
-            --accent-green: #ecfdf5;
-            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-            --font-hand: 'Caveat', cursive;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: var(--font-main);
-            color: var(--gray-700);
-            line-height: 1.7;
-            background: var(--white);
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            background: rgba(255,255,255,0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--gray-200);
-            transition: box-shadow 0.3s;
-        }
-        nav.scrolled { box-shadow: 0 1px 12px rgba(0,0,0,0.08); }
-        .nav-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 60px;
-        }
-        .nav-brand {
-            font-weight: 700;
-            font-size: 1.1rem;
-            color: var(--dark);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-        .nav-brand span { color: var(--primary); }
-        .nav-links { display: flex; gap: 32px; list-style: none; }
-        .nav-links a {
-            text-decoration: none;
-            color: var(--gray-500);
-            font-size: 0.88rem;
-            font-weight: 500;
-            transition: color 0.2s;
-            letter-spacing: 0.3px;
-        }
-        .nav-links a:hover { color: var(--primary); }
-
-        .hamburger {
-            display: none;
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 4px;
-        }
-        .hamburger span {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background: var(--dark);
-            margin: 5px 0;
-            transition: 0.3s;
-        }
-
-        /* Hero */
-        .hero {
-            padding: 160px 24px 100px;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-        .hero-label {
-            display: inline-block;
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--primary);
-            margin-bottom: 16px;
-        }
-        .hero h1 {
-            font-size: clamp(2.4rem, 5.5vw, 3.8rem);
-            font-weight: 800;
-            color: var(--dark);
-            line-height: 1.1;
-            letter-spacing: -2px;
-            margin-bottom: 24px;
-            max-width: 900px;
-        }
-        .hero h1 span {
-            color: var(--primary);
-            font-family: var(--font-hand);
-            font-weight: 600;
-            font-size: 1.15em;
-            letter-spacing: 0;
-        }
-        .hero-subtitle {
-            font-size: 1.2rem;
-            color: var(--gray-500);
-            max-width: 680px;
-            line-height: 1.8;
-            margin-bottom: 40px;
-        }
-        .hero-links {
-            display: flex;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 14px 32px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-        .btn-primary { background: var(--primary); color: var(--white); }
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 16px rgba(45,106,143,0.3);
-        }
-        .btn-outline {
-            background: transparent;
-            color: var(--primary);
-            border: 1.5px solid var(--primary);
-        }
-        .btn-outline:hover {
-            background: var(--accent-bg);
-            transform: translateY(-1px);
-        }
-        .btn-ghost {
-            background: transparent;
-            color: var(--gray-500);
-            border: 1.5px solid var(--gray-200);
-        }
-        .btn-ghost:hover {
-            border-color: var(--gray-400);
-            color: var(--dark);
-            transform: translateY(-1px);
-        }
-
-        /* Sections */
-        section { padding: 80px 24px; }
-        .section-inner { max-width: 1100px; margin: 0 auto; }
-        .section-label {
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--dark);
-            letter-spacing: -0.8px;
-            margin-bottom: 12px;
-        }
-        .section-subtitle {
-            font-size: 1rem;
-            color: var(--gray-500);
-            margin-bottom: 56px;
-            max-width: 640px;
-        }
-        .section-alt { background: var(--gray-50); }
-
-        /* Case Study */
-        .case-study {
-            background: var(--white);
-            border: 1px solid var(--gray-200);
-            border-radius: 18px;
-            padding: 48px;
-            margin-bottom: 48px;
-            position: relative;
-            overflow: hidden;
-        }
-        .case-study::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 6px;
-            height: 100%;
-            background: var(--primary);
-        }
-        .case-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 24px;
-            margin-bottom: 8px;
-            flex-wrap: wrap;
-        }
-        .case-number {
-            font-family: var(--font-mono);
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: var(--gray-400);
-            letter-spacing: 2px;
-        }
-        .case-badge {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            padding: 5px 12px;
-            border-radius: 20px;
-        }
-        .badge-current {
-            background: var(--accent-green);
-            color: #047857;
-        }
-        .badge-recent {
-            background: var(--accent-bg);
-            color: var(--primary);
-        }
-        .badge-past {
-            background: var(--accent-warm);
-            color: #c2410c;
-        }
-        .case-study h3 {
-            font-size: 1.7rem;
-            font-weight: 700;
-            color: var(--dark);
-            letter-spacing: -0.6px;
-            line-height: 1.25;
-            margin: 12px 0 8px;
-        }
-        .case-tagline {
-            font-size: 1.02rem;
-            color: var(--gray-500);
-            font-style: italic;
-            margin-bottom: 36px;
-        }
-
-        /* Diagram */
-        .diagram-wrap {
-            background: var(--accent-bg);
-            border: 1.5px dashed var(--primary);
-            border-radius: 12px;
-            padding: 28px 20px;
-            margin-bottom: 44px;
-            overflow-x: auto;
-        }
-        .diagram-wrap svg {
-            display: block;
-            margin: 0 auto;
-            max-width: 100%;
-            height: auto;
-        }
-        .diagram-caption {
-            font-family: var(--font-hand);
-            font-size: 1.1rem;
-            color: var(--primary-dark);
-            text-align: center;
-            margin-top: 14px;
-        }
-
-        /* Detail blocks */
-        .case-details {
-            display: grid;
-            gap: 28px;
-        }
-        .detail-block {
-            padding-left: 22px;
-            border-left: 2px solid var(--gray-200);
-        }
-        .detail-block h4 {
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-        .detail-block p {
-            font-size: 0.96rem;
-            color: var(--gray-700);
-            line-height: 1.75;
-        }
-        .detail-block.retro {
-            border-left-color: var(--primary);
-            background: var(--accent-bg);
-            padding: 18px 22px;
-            border-radius: 0 10px 10px 0;
-        }
-        .detail-block.retro h4 { color: var(--primary-dark); }
-
-        .metric-row {
-            display: flex;
-            gap: 32px;
-            flex-wrap: wrap;
-            margin-top: 14px;
-            padding-top: 14px;
-            border-top: 1px dashed var(--gray-300);
-        }
-        .metric {
-            display: flex;
-            flex-direction: column;
-        }
-        .metric-value {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--dark);
-            font-family: var(--font-mono);
-            letter-spacing: -0.5px;
-        }
-        .metric-label {
-            font-size: 0.78rem;
-            color: var(--gray-500);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 2px;
-        }
-        .metric-note {
-            font-family: var(--font-hand);
-            font-size: 1.15rem;
-            color: var(--primary);
-            font-weight: 500;
-        }
-
-        .case-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 32px;
-            padding-top: 24px;
-            border-top: 1px solid var(--gray-200);
-        }
-        .case-tag {
-            font-size: 0.72rem;
-            font-weight: 500;
-            padding: 5px 12px;
-            background: var(--gray-100);
-            color: var(--gray-700);
-            border-radius: 20px;
-            font-family: var(--font-mono);
-        }
-
-        .case-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 28px;
-            font-size: 0.92rem;
-            font-weight: 600;
-            color: var(--primary);
-            text-decoration: none;
-            transition: gap 0.2s;
-        }
-        .case-link:hover { gap: 12px; color: var(--primary-dark); }
-
-        /* Blog Grid */
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-        }
-        .blog-card {
-            padding: 32px;
-            background: var(--white);
-            border: 1px solid var(--gray-200);
-            border-radius: 14px;
-            transition: all 0.3s;
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            flex-direction: column;
-        }
-        .blog-card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 8px 30px rgba(45,106,143,0.1);
-            transform: translateY(-3px);
-        }
-        .blog-meta {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-        .blog-platform {
-            font-size: 0.72rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--primary);
-            padding: 3px 10px;
-            background: var(--accent-bg);
-            border-radius: 4px;
-        }
-        .blog-date {
-            font-size: 0.78rem;
-            color: var(--gray-400);
-            font-family: var(--font-mono);
-        }
-        .blog-card h3 {
-            font-size: 1.05rem;
-            font-weight: 600;
-            color: var(--dark);
-            margin-bottom: 10px;
-            line-height: 1.5;
-        }
-        .blog-card p {
-            font-size: 0.88rem;
-            color: var(--gray-500);
-            line-height: 1.7;
-            flex: 1;
-        }
-        .blog-read-more {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-top: 18px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--primary);
-        }
-        .blog-card:hover .blog-read-more { gap: 10px; }
-
-        /* Featured article (hero banner + featured blog card) */
-        .featured-article {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            margin-top: 48px;
-            padding: 22px 28px;
-            max-width: 900px;
-            background: var(--accent-bg);
-            border: 1px solid var(--gray-200);
-            border-left: 4px solid var(--primary);
-            border-radius: 12px;
-            text-decoration: none;
-            color: inherit;
-            transition: all 0.25s;
-        }
-        .featured-article:hover {
-            border-color: var(--primary);
-            box-shadow: 0 8px 30px rgba(45,106,143,0.12);
-            transform: translateY(-2px);
-        }
-        .featured-kicker {
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
-        .featured-title {
-            font-size: 1.08rem;
-            font-weight: 700;
-            color: var(--dark);
-            line-height: 1.4;
-            margin-bottom: 6px;
-        }
-        .featured-desc {
-            font-size: 0.9rem;
-            color: var(--gray-500);
-            line-height: 1.6;
-        }
-        .featured-cta {
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--primary);
-            white-space: nowrap;
-        }
-        .featured-article:hover .featured-cta { gap: 10px; }
-        .blog-card.blog-card-featured {
-            grid-column: 1 / -1;
-            border-left: 4px solid var(--primary);
-            background: linear-gradient(0deg, var(--white), var(--accent-bg));
-        }
-        .blog-card-featured h3 { font-size: 1.3rem; }
-        .blog-card-featured p { font-size: 0.95rem; max-width: 820px; }
-        @media (max-width: 768px) {
-            .featured-article { flex-direction: column; align-items: flex-start; gap: 12px; }
-        }
-
-        /* Footer */
-        footer {
-            padding: 48px 24px;
-            background: var(--dark);
-            color: var(--gray-400);
-        }
-        .footer-inner {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-        .footer-left {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-        }
-        .footer-name {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--white);
-        }
-        .footer-links {
-            display: flex;
-            gap: 20px;
-        }
-        .footer-links a {
-            color: var(--gray-400);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.2s;
-        }
-        .footer-links a:hover { color: var(--primary-light); }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .nav-links.open {
-                display: flex;
-                flex-direction: column;
-                position: absolute;
-                top: 60px;
-                left: 0; right: 0;
-                background: var(--white);
-                padding: 24px;
-                gap: 20px;
-                border-bottom: 1px solid var(--gray-200);
-                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            }
-            .hamburger { display: block; }
-            .hero { padding: 120px 24px 60px; }
-            .hero h1 { font-size: 2.2rem; letter-spacing: -1px; }
-            section { padding: 60px 24px; }
-            .case-study { padding: 32px 24px; }
-            .case-study h3 { font-size: 1.35rem; }
-            .blog-grid { grid-template-columns: 1fr; }
-            .footer-inner { flex-direction: column; text-align: center; }
-            .footer-left { flex-direction: column; gap: 12px; }
-            .metric-row { gap: 20px; }
-        }
-
-        /* Animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Diagram SVG common */
-        .diag-box { fill: var(--white); stroke: var(--primary); stroke-width: 2; }
-        .diag-box-fill { fill: var(--accent-bg); stroke: var(--primary); stroke-width: 2; }
-        .diag-box-dark { fill: var(--primary); stroke: var(--primary-dark); stroke-width: 2; }
-        .diag-label { font-family: var(--font-hand); font-size: 22px; fill: var(--dark); font-weight: 600; }
-        .diag-label-white { font-family: var(--font-hand); font-size: 22px; fill: var(--white); font-weight: 600; }
-        .diag-small { font-family: var(--font-mono); font-size: 11px; fill: var(--gray-500); }
-        .diag-small-light { font-family: var(--font-mono); font-size: 11px; fill: rgba(255,255,255,0.85); }
-        .diag-arrow { stroke: var(--primary); stroke-width: 2; fill: none; }
-        .diag-arrow-dashed { stroke: var(--primary); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
-        .diag-note { font-family: var(--font-hand); font-size: 18px; fill: var(--primary); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sasidhar Chintapalli · Data and AI Platforms</title>
+<meta name="description" content="Sasidhar Chintapalli, Senior Director of Product Architecture at Uniphore. Data platforms, data agents and AI systems in production.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<!-- Navigation -->
-<nav id="navbar">
-    <div class="nav-inner">
-        <a href="#" class="nav-brand">S<span>C</span></a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#work">Work</a></li>
-            <li><a href="#blog">Blog</a></li>
-            <li><a href="Sasidhar_Chintapalli_Resume.pdf" download>Resume</a></li>
-            <li><a href="https://www.linkedin.com/in/sasich" target="_blank">LinkedIn</a></li>
-        </ul>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-            <span></span><span></span><span></span>
+<header class="site">
+    <div class="wrap">
+        <a href="index.html" class="brand">Sasidhar Chintapalli</a>
+        <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
         </button>
+        <nav class="primary" id="primary-nav">
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#writing">Writing</a>
+            <a href="advisory.html">Advisory</a>
+            <a href="Sasidhar_Chintapalli_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+            <a href="#contact" class="cta">Contact</a>
+        </nav>
     </div>
-</nav>
+</header>
 
-<!-- Hero -->
+<main>
 <section class="hero">
-    <div class="hero-label">Sasidhar Chintapalli</div>
-    <h1>I build systems that solve <span>messy</span> data problems.</h1>
-    <p class="hero-subtitle">
-        Eighteen years of designing distributed data platforms, AI-powered applications, and the
-        unglamorous plumbing in between. This site isn't a résumé &mdash; it's a set of problems
-        I picked up, how I thought about them, and what I'd do differently now.
-    </p>
-    <div class="hero-links">
-        <a href="#work" class="btn btn-primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            See Case Studies
-        </a>
-        <a href="#blog" class="btn btn-outline">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            Read Blog
-        </a>
-        <a href="Sasidhar_Chintapalli_Resume.pdf" download class="btn btn-ghost">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            Resume
-        </a>
+    <div class="wrap">
+        <div class="eyebrow">Senior Director, Product Architecture at Uniphore · Bengaluru</div>
+        <h1>Data and AI First | Platforms</h1>
+        <p class="lede">
+            For 18 years I've built distributed data platforms, Spark on Kubernetes, and enterprise AI
+            products. Today I lead the architecture of Uniphore's data agents and the semantic layer
+            that gives them context.
+        </p>
+        <div class="actions">
+            <a href="Sasidhar_Chintapalli_Resume.pdf" class="button" target="_blank" rel="noopener">Download resume</a>
+            <a href="#work" class="link">Selected work →</a>
+            <a href="https://www.linkedin.com/in/sasich" class="link" target="_blank" rel="noopener">LinkedIn →</a>
+        </div>
+
+        <div class="proof">
+            <div><strong>18+ years</strong><span>Data platforms, distributed systems and AI products</span></div>
+            <div><strong>~75% EX</strong><span>BIRD mini-dev NL-to-SQL with open-weight models</span></div>
+            <div><strong>4 data agents</strong><span>Discovery, engineering, analyst and orchestrator</span></div>
+        </div>
     </div>
-    <a href="blog/nl-to-sql-bird-findings.html" class="featured-article">
+</section>
+
+<section class="block" id="work">
+    <div class="wrap">
+        <h2 class="section">Selected work</h2>
+        <div class="work-grid">
+            <a class="work" href="work/semantic-layer.html">
+                <div class="meta"><span>Uniphore</span><span>2025 – present</span></div>
+                <h3>An AI-first semantic layer for enterprise data agents</h3>
+                <p>Agents discover structured and unstructured data, generate a KPI-driven ontology, and deliver
+                    the semantic layer straight into the agents people already use.</p>
+                <div class="result"><b>3 of 4</b> data agents now fully agentic</div>
+                <span class="more">Read case study →</span>
+            </a>
+            <a class="work" href="work/nl-to-sql-bird.html">
+                <div class="meta"><span>Uniphore</span><span>2026</span></div>
+                <h3>NL-to-SQL at ~75% on BIRD with open-weight models</h3>
+                <p>Hybrid retrieval, graph-based join recovery and a deterministic verify gate. Ensembles and
+                    LLM judges were measured and removed.</p>
+                <div class="result"><b>63.4% → ~75%</b> execution accuracy, BIRD mini-dev</div>
+                <span class="more">Read case study →</span>
+            </a>
+            <a class="work" href="work/etl-migration.html">
+                <div class="meta"><span>Infoworks</span><span>2021 – 2024</span></div>
+                <h3>Migrating thousands of legacy ETL workloads to cloud warehouses</h3>
+                <p>A hub-and-spoke translator with a versioned intermediate representation, so each new source
+                    or target is one component, not a matrix.</p>
+                <div class="result"><b>N + M</b> translators instead of N × M, across 4 targets</div>
+                <span class="more">Read case study →</span>
+            </a>
+            <a class="work" href="work/kooklive.html">
+                <div class="meta"><span>Side project</span><span>2020</span></div>
+                <h3>Kooklive: live cooking classes from home cooks</h3>
+                <p>A solo-built MVP that put managed video and chat behind a scheduling and discovery
+                    product, shipped on evenings and weekends.</p>
+                <div class="result"><b>1 engineer</b>, end-to-end MVP</div>
+                <span class="more">Read case study →</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="block" id="experience">
+    <div class="wrap">
+        <h2 class="section">Experience</h2>
+        <table class="timeline">
+            <tr><td class="yr">2025 – now</td><td class="co">Uniphore</td>
+                <td class="role">Senior Director, Product Architecture<span>Data agents, semantic layer, AI-ready data platform, customer POCs</span></td></tr>
+            <tr><td class="yr">2016 – 2025</td><td class="co">Infoworks.io</td>
+                <td class="role">Head of Product Architecture, Office of CTO · Architect · Principal Engineer<span>Infoworks AI, Spark on Kubernetes, cloud-native data platform, ETL migration</span></td></tr>
+            <tr><td class="yr">2015 – 2016</td><td class="co">Byju's</td>
+                <td class="role">Principal Software Engineer<span>A/B testing platform, built the engineering team</span></td></tr>
+            <tr><td class="yr">2015</td><td class="co">Housing.com</td>
+                <td class="role">Principal Software Engineer<span>Real-estate e-commerce platform, web and Android</span></td></tr>
+            <tr><td class="yr">2011 – 2015</td><td class="co">Zynga</td>
+                <td class="role">Principal / Senior Software Engineer<span>Pod lead across CastleVille, Empires &amp; Allies, DrawSomething</span></td></tr>
+            <tr><td class="yr">2008 – 2011</td><td class="co">Yahoo</td>
+                <td class="role">Senior System Engineer<span>Publishing platform and site builder services</span></td></tr>
+        </table>
+    </div>
+</section>
+
+<section class="block" id="writing">
+    <span id="blog"></span>
+    <div class="wrap">
+        <h2 class="section">Writing</h2>
+        <ul class="posts">
+            <li class="featured"><span class="d">Sep 2026</span><a href="blog/nl-to-sql-bird-findings.html">Chasing the last few points: what 50+ BIRD runs taught me about NL-to-SQL accuracy</a><span class="src">sasidhar.co.in</span></li>
+            <li><span class="d">Jan 2025</span><a href="https://medium.com/@sasidharc/finetuning-gpt-4o-mini-for-text-to-sql-dataset-5f68b4636147" target="_blank" rel="noopener">Fine-tuning GPT-4o mini with a text-to-SQL dataset</a><span class="src">Medium</span></li>
+            <li><span class="d">Nov 2024</span><a href="https://medium.com/@sasidharc/optimizing-prompts-for-ai-applications-using-textgrad-a-practical-guide-ab4cd71fa706" target="_blank" rel="noopener">Optimizing prompts for AI applications using TextGrad</a><span class="src">Medium</span></li>
+            <li><span class="d">Jul 2022</span><a href="https://medium.com/@sasidharc/build-sql-parser-using-antlr4-part1-2044916a8406" target="_blank" rel="noopener">Build a SQL parser using ANTLR4, part 1</a><span class="src">Medium</span></li>
+            <li><span class="d">Jul 2022</span><a href="https://medium.com/@sasidharc/build-sql-parser-using-antlr4-part2-1f8cdb011721" target="_blank" rel="noopener">Build a SQL parser using ANTLR4, part 2</a><span class="src">Medium</span></li>
+        </ul>
+    </div>
+</section>
+
+<section class="block" id="advisory">
+    <div class="wrap two-col">
         <div>
-            <div class="featured-kicker">Featured write-up &middot; NL-to-SQL benchmarking</div>
-            <div class="featured-title">Chasing the Last Few Points: What 50+ BIRD Runs Taught Me About NL-to-SQL Accuracy</div>
-            <div class="featured-desc">Eight findings from 50+ full benchmark runs with open-weight models: noise floors, retrieval, prompts as code, and why ensembles and LLM judges didn't pay.</div>
+            <h2 class="section">Advisory</h2>
+            <h3>Architecture advice for data and AI teams</h3>
+            <p>I work with engineering leaders on platform strategy, data agents and semantic layers,
+                NL-to-SQL accuracy, and Spark and Kubernetes at scale.</p>
+            <a href="advisory.html" class="link">How I work with teams →</a>
         </div>
-        <span class="featured-cta">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-    </a>
-</section>
-
-<!-- Work / Case Studies -->
-<section class="section-alt" id="work">
-    <div class="section-inner">
-        <div class="section-label">Problems I've Solved</div>
-        <h2 class="section-title">Case Studies</h2>
-        <p class="section-subtitle">
-            Four problems, framed the way I actually think about them: what was broken, what I tried,
-            what shipped, and what I'd do differently if I started again tomorrow.
-        </p>
-
-        <!-- CASE STUDY 01: Agentic Discovery & Semantic Modeling -->
-        <div class="case-study fade-in">
-            <div class="case-header">
-                <span class="case-number">CASE 01</span>
-                <span class="case-badge badge-current">Current</span>
-            </div>
-            <h3>Agentic data discovery and semantic modeling for an enterprise knowledge graph</h3>
-            <p class="case-tagline">Because context is what makes agents useful on your data &mdash; and context lives in the joins, the documents and the vocabulary.</p>
-
-            <div class="diagram-wrap">
-                <svg viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <marker id="arr1" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-                            <polygon points="0 0, 10 5, 0 10" fill="#2d6a8f"/>
-                        </marker>
-                    </defs>
-
-                    <!-- Schema tables -->
-                    <rect class="diag-box" x="30" y="20" width="180" height="92" rx="10"/>
-                    <text class="diag-label" x="120" y="48" text-anchor="middle">customers</text>
-                    <line x1="50" y1="58" x2="190" y2="58" stroke="#d1d5db" stroke-width="1"/>
-                    <text class="diag-small" x="120" y="76" text-anchor="middle">id, name, email</text>
-                    <text class="diag-small" x="120" y="93" text-anchor="middle">region, tier, signup_dt</text>
-
-                    <rect class="diag-box" x="300" y="20" width="180" height="92" rx="10"/>
-                    <text class="diag-label" x="390" y="48" text-anchor="middle">orders</text>
-                    <line x1="320" y1="58" x2="460" y2="58" stroke="#d1d5db" stroke-width="1"/>
-                    <text class="diag-small" x="390" y="76" text-anchor="middle">id, cust_ref</text>
-                    <text class="diag-small" x="390" y="93" text-anchor="middle">amount, order_date</text>
-
-                    <rect class="diag-box" x="570" y="20" width="180" height="92" rx="10"/>
-                    <text class="diag-label" x="660" y="48" text-anchor="middle">documents</text>
-                    <line x1="590" y1="58" x2="730" y2="58" stroke="#d1d5db" stroke-width="1"/>
-                    <text class="diag-small" x="660" y="76" text-anchor="middle">policies, contracts</text>
-                    <text class="diag-small" x="660" y="93" text-anchor="middle">wikis, tickets, PDFs</text>
-
-                    <!-- Hand-drawn arrows from tables to agent -->
-                    <path class="diag-arrow" d="M 120 112 C 120 160, 240 180, 300 215" marker-end="url(#arr1)"/>
-                    <path class="diag-arrow" d="M 390 112 L 390 200" marker-end="url(#arr1)"/>
-                    <path class="diag-arrow" d="M 660 112 C 660 160, 540 180, 480 215" marker-end="url(#arr1)"/>
-
-                    <!-- Agent box -->
-                    <rect class="diag-box-dark" x="260" y="200" width="260" height="90" rx="12"/>
-                    <text class="diag-label-white" x="390" y="232" text-anchor="middle">Data Discovery Agent</text>
-                    <text class="diag-small-light" x="390" y="255" text-anchor="middle">schema walker • entity &amp; FK inference</text>
-                    <text class="diag-small-light" x="390" y="272" text-anchor="middle">KPI-driven ontology generation</text>
-
-                    <!-- Annotation -->
-                    <text class="diag-note" x="545" y="245">walks metadata + text</text>
-                    <path class="diag-arrow-dashed" d="M 540 240 Q 535 232 525 232"/>
-
-                    <!-- Output: relationship graph -->
-                    <path class="diag-arrow" d="M 390 290 L 390 330" marker-end="url(#arr1)"/>
-
-                    <rect class="diag-box-fill" x="140" y="330" width="500" height="78" rx="10"/>
-                    <text class="diag-label" x="390" y="358" text-anchor="middle">Semantic Model / Knowledge Graph</text>
-                    <text class="diag-small" x="390" y="380" text-anchor="middle">entities • relationships • terms → ontology / taxonomy</text>
-                    <text class="diag-small" x="390" y="397" text-anchor="middle">shared context for the engineering, analyst &amp; orchestrator agents</text>
-                </svg>
-                <div class="diagram-caption">agents read the schemas and the documents, and return the semantic model you wish someone had documented</div>
-            </div>
-
-            <div class="case-details">
-                <div class="detail-block">
-                    <h4>The Problem</h4>
-                    <p>
-                        Enterprise data is scattered across dozens of schemas with inconsistent naming, missing foreign keys,
-                        and tribal knowledge living in the heads of people who left the company two reorgs ago. To answer
-                        any non-trivial question with an LLM, you first need to know which tables belong together and
-                        <em>how</em> &mdash; otherwise you're stuffing irrelevant context into a prompt and praying. Manually
-                        mapping this is brittle, doesn't scale, and rots the moment a schema changes. Half the meaning
-                        isn't in the tables at all: it's in policies, contracts and wikis that use a different vocabulary
-                        for the same business entities.
-                    </p>
-                </div>
-
-                <div class="detail-block">
-                    <h4>Approach</h4>
-                    <p>
-                        I considered three options. <strong>One</strong>: one-shot the whole catalog into a frontier LLM and
-                        ask it for relationships &mdash; rejected because token limits die at real-world scale and the model
-                        hallucinates joins that don't exist. <strong>Two</strong>: pure vector similarity over column names and
-                        sample values &mdash; rejected because semantic similarity ≠ an actual join key, and precision suffers.
-                        <strong>Three</strong>: an agentic walker that combines metadata signals (column names, types,
-                        cardinality, sample overlap) with LLM reasoning on narrow, bounded slices &mdash; this is what I picked.
-                        It lets the model make scoped inferences without drowning in context. The second decision was
-                        to anchor everything to an <strong>ontology and taxonomy</strong> rather than a loose bag of
-                        edges, so a &ldquo;customer&rdquo; discovered in a table and one extracted from a document resolve
-                        to the same concept. The third was where that ontology comes from. Waiting for customers to hand
-                        over a curated ontology makes every deployment depend on scarce domain experts, so we went
-                        <strong>AI-first</strong>: agents generate the ontology from the business KPIs it has to serve,
-                        and people review it instead of writing it from scratch.
-                    </p>
-                </div>
-
-                <div class="detail-block">
-                    <h4>Solution</h4>
-                    <p>
-                        A discovery process that runs across both worlds. On structured data, a schema walker crawls the
-                        metadata catalog, a candidate proposer flags entities and joins using heuristics plus LLM scoring,
-                        and a validator checks sample overlap before committing. On unstructured data, extraction pulls
-                        entities, relationships and business terms out of documents. Both feed an agent-driven semantic
-                        modeling step that generates a <strong>KPI-driven ontology/taxonomy</strong>, maps findings onto it
-                        and resolves duplicates, then writes the result into a knowledge graph alongside vector embeddings
-                        and metadata. Generation doesn't mean no control: the ontology has a full lifecycle (validation,
-                        review and versioned updates), and teams can start from industry-standard ontology options
-                        instead of a blank slate. That semantic model is the shared
-                        context the other data agents retrieve from via GraphRAG. Just as important is how it reaches
-                        users: instead of building yet another data platform that reads semantic metadata &mdash; and
-                        leaves users tracking and managing a separate semantic layer &mdash; we present the semantic layer
-                        <strong>directly to the AI agents</strong>, so its value shows up inside the agent workflows people
-                        already use.
-                    </p>
-                </div>
-
-                <div class="detail-block">
-                    <h4>Outcome</h4>
-                    <p>
-                        Part of a broader shift I've been driving at Uniphore: four data agents that began life as AI
-                        workflows. The Discovery, Engineering and Analyst agents are now fully agentic; the Orchestrator
-                        still runs as an AI workflow that generates data workflows. The AI-first semantic modeling is showing good results with the agents, and the work is now in front of customers through POCs and technical
-                        engagements, and I've worked across teams to grow adoption of the data agents inside and outside
-                        the company. Customer specifics stay confidential, so no numbers here.
-                    </p>
-                    <div class="metric-row">
-                        <div class="metric">
-                            <span class="metric-value">4</span>
-                            <span class="metric-label">Data agents</span>
-                        </div>
-                        <div class="metric">
-                            <span class="metric-value">3</span>
-                            <span class="metric-label">Fully agentified</span>
-                        </div>
-                        <div class="metric" style="justify-content: center;">
-                            <span class="metric-note">&ldquo;customer POCs: details confidential&rdquo;</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="detail-block retro">
-                    <h4>What I'd Do Differently</h4>
-                    <p>
-                        Start with an evaluation harness <em>before</em> building the agent. I spent real time tuning
-                        heuristics without a rigorous way to measure regressions, and that always comes back to bite you.
-                        I'd also keep the first version simpler: a deterministic walker with LLM scoring only at the edges,
-                        rather than full agentic orchestration. Agents are fun but they obscure failure modes that a
-                        boring pipeline would surface immediately.
-                    </p>
-                </div>
-            </div>
-
-            <div class="case-tags">
-                <span class="case-tag">LangGraph</span>
-                <span class="case-tag">GraphRAG</span>
-                <span class="case-tag">Agentic AI</span>
-                <span class="case-tag">Knowledge Graph</span>
-                <span class="case-tag">Semantic Modeling</span>
-                <span class="case-tag">Ontology Generation</span>
-                <span class="case-tag">Taxonomy</span>
-                <span class="case-tag">Schema Inference</span>
-                <span class="case-tag">Unstructured Data</span>
-            </div>
-        </div>
-
-        <!-- CASE STUDY 02: NL-to-SQL Accuracy -->
-        <div class="case-study fade-in">
-            <div class="case-header">
-                <span class="case-number">CASE 02</span>
-                <span class="case-badge badge-current">Current</span>
-            </div>
-            <h3>NL-to-SQL at ~75% on BIRD with open-weight models</h3>
-            <p class="case-tagline">Most of the gains came from removing things &mdash; and from measuring well enough to know which things.</p>
-
-            <div class="diagram-wrap">
-                <svg viewBox="0 0 780 290" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <marker id="arrNl" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-                            <polygon points="0 0, 10 5, 0 10" fill="#2d6a8f"/>
-                        </marker>
-                    </defs>
-
-                    <rect class="diag-box" x="20" y="30" width="150" height="90" rx="10"/>
-                    <text class="diag-label" x="95" y="66" text-anchor="middle">Question</text>
-                    <text class="diag-small" x="95" y="92" text-anchor="middle">values, intent, shape</text>
-
-                    <rect class="diag-box" x="215" y="20" width="340" height="110" rx="12"/>
-                    <text class="diag-label" x="385" y="50" text-anchor="middle">Hybrid retrieval</text>
-                    <text class="diag-small" x="385" y="76" text-anchor="middle">LSH values + pgvector + full-text</text>
-                    <text class="diag-small" x="385" y="95" text-anchor="middle">RRF fusion + cross-encoder rerank</text>
-                    <text class="diag-small" x="385" y="114" text-anchor="middle">Kuzu FK shortest paths (bridge tables)</text>
-
-                    <rect class="diag-box-dark" x="600" y="30" width="160" height="90" rx="10"/>
-                    <text class="diag-label-white" x="680" y="66" text-anchor="middle">Generate SQL</text>
-                    <text class="diag-small-light" x="680" y="92" text-anchor="middle">open-weight LLM</text>
-
-                    <path class="diag-arrow" d="M 170 75 L 211 75" marker-end="url(#arrNl)"/>
-                    <path class="diag-arrow" d="M 555 75 L 596 75" marker-end="url(#arrNl)"/>
-
-                    <rect class="diag-box" x="440" y="190" width="200" height="80" rx="10"/>
-                    <text class="diag-label" x="540" y="222" text-anchor="middle">Draft + verify gate</text>
-                    <text class="diag-small" x="540" y="246" text-anchor="middle">bind, execute, ground</text>
-
-                    <rect class="diag-box-fill" x="100" y="190" width="240" height="80" rx="10"/>
-                    <text class="diag-label" x="220" y="222" text-anchor="middle">Eval harness</text>
-                    <text class="diag-small" x="220" y="246" text-anchor="middle">noise floor, flip analysis</text>
-
-                    <path class="diag-arrow" d="M 680 120 C 680 180, 670 230, 644 230" marker-end="url(#arrNl)"/>
-                    <path class="diag-arrow-dashed" d="M 436 230 L 344 230" marker-end="url(#arrNl)"/>
-                    <text class="diag-note" x="170" y="170">every change measured, question by question</text>
-                </svg>
-                <div class="diagram-caption">retrieve narrowly, generate once, check deterministically, measure everything</div>
-            </div>
-
-            <div class="case-details">
-                <div class="detail-block">
-                    <h4>The Problem</h4>
-                    <p>
-                        The Data Analyst Agent answers business questions by writing SQL, and an agent that writes
-                        <em>plausible but wrong</em> SQL is worse than no agent at all. On the BIRD benchmark the first
-                        clean baseline was 63.4% execution accuracy: the model added filters nobody asked for, missed the
-                        bridge table in three-way joins, and a critic step was quietly rewriting correct queries into
-                        wrong ones. The constraint that made it interesting: open-weight models only.
-                    </p>
-                </div>
-
-                <div class="detail-block">
-                    <h4>Approach</h4>
-                    <p>
-                        The obvious moves were a bigger model, or an ensemble of agents with an LLM judge. I measured the
-                        ensemble first: the two agents agreed on 97.8% of questions, and even a perfect judge had only
-                        ~1.6 points of headroom. So I went the other way &mdash; fix what the model <em>sees</em>, and
-                        stop the pipeline from undoing correct answers. Before trusting any result I measured the noise:
-                        ~7% of questions flip between two runs of the identical config, so anything under ~1.5 points is
-                        not a signal.
-                    </p>
-                </div>
-
-                <div class="detail-block">
-                    <h4>Solution</h4>
-                    <p>
-                        A hybrid retrieval pipeline (LSH value matching, pgvector and Postgres full-text, fused with RRF and
-                        reranked by a cross-encoder) plus pairwise shortest paths over a Kuzu foreign-key graph to
-                        recover bridge tables. Compact, anchor-first context instead of full schemas. A layered prompt
-                        with no contradictory rules. A deterministic draft-verify gate instead of an LLM judge, and
-                        healing restricted to syntax errors. All of it validated through a tiered harness: offline
-                        replay, smoke subset, targeted questions, then full paired runs with per-question flip analysis.
-                    </p>
-                </div>
-
-                <div class="detail-block">
-                    <h4>Outcome</h4>
-                    <p>
-                        From a 63.4% baseline to ~75% execution accuracy on BIRD mini-dev, validated across three open-weight model
-                        families (Qwen3, Gemma 4 and DeepSeek) with no fine-tuning &mdash; and the ensemble, the LLM judge
-                        and the multi-agent setup were <em>removed</em> on the way up. The write-up below walks
-                        through the climb from 63% to ~72%.
-                    </p>
-                    <div class="metric-row">
-                        <div class="metric">
-                            <span class="metric-value">~75%</span>
-                            <span class="metric-label">BIRD mini-dev execution accuracy (EX)</span>
-                        </div>
-                        <div class="metric">
-                            <span class="metric-value">63.4%</span>
-                            <span class="metric-label">Starting baseline</span>
-                        </div>
-                        <div class="metric">
-                            <span class="metric-value">3</span>
-                            <span class="metric-label">Open-weight model families</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="detail-block retro">
-                    <h4>What I'd Do Differently</h4>
-                    <p>
-                        Measure the noise floor on day one &mdash; two identical full runs before any experiment. I spent
-                        weeks chasing 0.6-point &ldquo;wins&rdquo; that were noise. I'd also compute the oracle ceiling
-                        before building any ensemble, and log per-question telemetry from the start: it turns
-                        &ldquo;did this help?&rdquo; from a statistics problem into a lookup.
-                    </p>
-                </div>
-            </div>
-
-            <a href="blog/nl-to-sql-bird-findings.html" class="case-link">
-                Read the full write-up: eight findings from 50+ benchmark runs
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-
-            <div class="case-tags">
-                <span class="case-tag">NL-to-SQL</span>
-                <span class="case-tag">Hybrid Retrieval</span>
-                <span class="case-tag">pgvector</span>
-                <span class="case-tag">Kuzu</span>
-                <span class="case-tag">RRF</span>
-                <span class="case-tag">LLM Evaluation</span>
-                <span class="case-tag">Gemma 4</span>
-                <span class="case-tag">Qwen3</span>
-                <span class="case-tag">DeepSeek</span>
-            </div>
-        </div>
-
-        <!-- CASE STUDY 03: Workload Migration -->
-        <div class="case-study fade-in">
-            <div class="case-header">
-                <span class="case-number">CASE 03</span>
-                <span class="case-badge badge-recent">Recent Past</span>
-            </div>
-            <h3>Automating migration of thousands of legacy ETL workloads to cloud warehouses</h3>
-            <p class="case-tagline">The enterprise equivalent of translating a library from one dead language to three living ones.</p>
-
-            <div class="diagram-wrap">
-                <svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <marker id="arr2" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-                            <polygon points="0 0, 10 5, 0 10" fill="#2d6a8f"/>
-                        </marker>
-                    </defs>
-
-                    <!-- Sources (left stack) -->
-                    <text class="diag-note" x="90" y="30" text-anchor="middle">legacy sources</text>
-                    <rect class="diag-box" x="25" y="50" width="130" height="52" rx="8"/>
-                    <text class="diag-label" x="90" y="82" text-anchor="middle">Informatica</text>
-
-                    <rect class="diag-box" x="25" y="118" width="130" height="52" rx="8"/>
-                    <text class="diag-label" x="90" y="150" text-anchor="middle">Legacy SQL</text>
-
-                    <rect class="diag-box" x="25" y="186" width="130" height="52" rx="8"/>
-                    <text class="diag-label" x="90" y="218" text-anchor="middle">Hive / Oozie</text>
-
-                    <!-- Arrows into reader -->
-                    <path class="diag-arrow" d="M 155 76 L 215 140" marker-end="url(#arr2)"/>
-                    <path class="diag-arrow" d="M 155 144 L 215 148" marker-end="url(#arr2)"/>
-                    <path class="diag-arrow" d="M 155 212 L 215 158" marker-end="url(#arr2)"/>
-
-                    <!-- ANTLR4 Reader -->
-                    <rect class="diag-box-fill" x="215" y="115" width="160" height="68" rx="10"/>
-                    <text class="diag-label" x="295" y="144" text-anchor="middle">ANTLR4 Reader</text>
-                    <text class="diag-small" x="295" y="165" text-anchor="middle">grammar → AST</text>
-
-                    <path class="diag-arrow" d="M 375 149 L 420 149" marker-end="url(#arr2)"/>
-
-                    <!-- Middleware JSON (the hub) -->
-                    <rect class="diag-box-dark" x="420" y="100" width="180" height="98" rx="12"/>
-                    <text class="diag-label-white" x="510" y="134" text-anchor="middle">Middleware</text>
-                    <text class="diag-label-white" x="510" y="160" text-anchor="middle">JSON IR</text>
-                    <text class="diag-small-light" x="510" y="182" text-anchor="middle">portable • versioned</text>
-
-                    <text class="diag-note" x="510" y="80" text-anchor="middle">hub-and-spoke IR</text>
-                    <path class="diag-arrow-dashed" d="M 510 85 L 510 100"/>
-
-                    <path class="diag-arrow" d="M 600 149 L 645 149" marker-end="url(#arr2)"/>
-
-                    <!-- Writers (right stack) -->
-                    <rect class="diag-box-fill" x="645" y="115" width="150" height="68" rx="10"/>
-                    <text class="diag-label" x="720" y="144" text-anchor="middle">Writers</text>
-                    <text class="diag-small" x="720" y="165" text-anchor="middle">target-specific</text>
-
-                    <!-- Targets -->
-                    <text class="diag-note" x="720" y="215" text-anchor="middle">targets</text>
-                    <rect class="diag-box" x="640" y="230" width="160" height="42" rx="8"/>
-                    <text class="diag-label" x="720" y="258" text-anchor="middle">Snowflake</text>
-
-                    <rect class="diag-box" x="640" y="282" width="160" height="42" rx="8"/>
-                    <text class="diag-label" x="720" y="310" text-anchor="middle">Databricks SQL</text>
-
-                    <path class="diag-arrow" d="M 720 183 L 720 230" marker-end="url(#arr2)"/>
-                </svg>
-                <div class="diagram-caption">one reader per legacy system, one writer per target &mdash; the JSON in the middle is the whole trick</div>
-            </div>
-
-            <div class="case-details">
-                <div class="detail-block">
-                    <h4>The Problem</h4>
-                    <p>
-                        A Fortune 500 client had years of business logic locked in Informatica mappings, legacy SQL jobs, and
-                        an older on-prem data platform. They needed it all on Snowflake and Databricks SQL &mdash; not in
-                        five years, but on a realistic migration timeline. Hand-rewriting thousands of pipelines was
-                        economically impossible and guaranteed to drop edge cases. The real constraint wasn't just
-                        automation &mdash; it was building something that could target <em>multiple</em> cloud warehouses
-                        without writing N×M translators.
-                    </p>
-                </div>
-
-                <div class="detail-block">
-                    <h4>Approach</h4>
-                    <p>
-                        Obvious option: point-to-point translators (Informatica→Snowflake, Informatica→Databricks,
-                        Hive→Snowflake…). Rejected &mdash; that's the classic N×M trap where every new source or target
-                        multiplies the work. I designed a <strong>hub-and-spoke</strong> architecture with a middleware JSON
-                        intermediate representation. Readers parse the source into the IR using ANTLR4 grammars; writers
-                        emit target-specific SQL/config from the same IR. Adding a new source or target becomes O(1) instead
-                        of O(N×M).
-                    </p>
-                </div>
-
-                <div class="detail-block">
-                    <h4>Solution</h4>
-                    <p>
-                        ANTLR4-based parsers for each legacy source, producing an AST walked by a reader into a
-                        versioned middleware JSON schema. The IR captured not just SQL but transformation semantics,
-                        lineage, scheduling metadata, and parameterization. Writers for each target consumed the IR and
-                        emitted native SQL plus orchestration config. A validation layer diffed source vs. translated
-                        outputs on sample data to catch semantic drift before customers ran anything in production.
-                    </p>
-                </div>
-
-                <div class="detail-block">
-                    <h4>Outcome</h4>
-                    <p>
-                        The framework onboarded Fortune 500 clients running thousands of pipelines per day on the new
-                        cloud targets, with the same architecture supporting Snowflake, Databricks, BigQuery, and EMR
-                        without separate codebases.
-                    </p>
-                    <div class="metric-row">
-                        <div class="metric">
-                            <span class="metric-value">1000s</span>
-                            <span class="metric-label">Pipelines translated</span>
-                        </div>
-                        <div class="metric">
-                            <span class="metric-value">4</span>
-                            <span class="metric-label">Target platforms</span>
-                        </div>
-                        <div class="metric">
-                            <span class="metric-value">N+M</span>
-                            <span class="metric-label">Instead of N×M</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="detail-block retro">
-                    <h4>What I'd Do Differently</h4>
-                    <p>
-                        I'd invest earlier in a differential testing harness that auto-generates fixtures from source
-                        pipelines and validates writer output on real data samples. We built this eventually, but running
-                        without it in the early phases meant discovering semantic mismatches much later than we should have.
-                        I'd also version the middleware IR more aggressively from day one &mdash; schema evolution on the hub
-                        is painful when you've got downstream writers depending on older shapes.
-                    </p>
-                </div>
-            </div>
-
-            <div class="case-tags">
-                <span class="case-tag">ANTLR4</span>
-                <span class="case-tag">Grammar Parsing</span>
-                <span class="case-tag">Snowflake</span>
-                <span class="case-tag">Databricks</span>
-                <span class="case-tag">IR Design</span>
-                <span class="case-tag">ETL Migration</span>
-            </div>
-        </div>
-
-        <!-- CASE STUDY 04: Kooklive -->
-        <div class="case-study fade-in">
-            <div class="case-header">
-                <span class="case-number">CASE 04</span>
-                <span class="case-badge badge-past">Side Project</span>
-            </div>
-            <h3>Kooklive: a live-streaming platform for home cooks teaching classes during the pandemic</h3>
-            <p class="case-tagline">Built nights and weekends when half the world was suddenly learning to cook.</p>
-
-            <div class="diagram-wrap">
-                <svg viewBox="0 0 780 380" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <marker id="arr3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-                            <polygon points="0 0, 10 5, 0 10" fill="#2d6a8f"/>
-                        </marker>
-                    </defs>
-
-                    <!-- GCP outer container -->
-                    <rect x="40" y="50" width="700" height="300" rx="14" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 5"/>
-                    <text class="diag-note" x="60" y="75" fill="#6b7280">hosted on Google Cloud</text>
-
-                    <!-- Android App (top left, outside the cloud box area but within diagram) -->
-                    <rect class="diag-box" x="70" y="140" width="160" height="92" rx="10"/>
-                    <text class="diag-label" x="150" y="172" text-anchor="middle">Android App</text>
-                    <text class="diag-small" x="150" y="192" text-anchor="middle">learners + cooks</text>
-                    <text class="diag-small" x="150" y="208" text-anchor="middle">discover • join • chat</text>
-
-                    <!-- Backend (center) -->
-                    <rect class="diag-box-dark" x="290" y="130" width="190" height="112" rx="12"/>
-                    <text class="diag-label-white" x="385" y="162" text-anchor="middle">Node + Express</text>
-                    <text class="diag-label-white" x="385" y="186" text-anchor="middle">+ Python workers</text>
-                    <text class="diag-small-light" x="385" y="210" text-anchor="middle">auth • sessions</text>
-                    <text class="diag-small-light" x="385" y="226" text-anchor="middle">payments • scheduling</text>
-
-                    <!-- MongoDB (below backend) -->
-                    <rect class="diag-box-fill" x="290" y="270" width="190" height="56" rx="10"/>
-                    <text class="diag-label" x="385" y="302" text-anchor="middle">MongoDB</text>
-
-                    <!-- Zoom SDK (top right) -->
-                    <rect class="diag-box" x="540" y="100" width="170" height="62" rx="10"/>
-                    <text class="diag-label" x="625" y="130" text-anchor="middle">Zoom SDK</text>
-                    <text class="diag-small" x="625" y="150" text-anchor="middle">live video sessions</text>
-
-                    <!-- Firebase (mid right) -->
-                    <rect class="diag-box" x="540" y="180" width="170" height="62" rx="10"/>
-                    <text class="diag-label" x="625" y="210" text-anchor="middle">Firebase</text>
-                    <text class="diag-small" x="625" y="230" text-anchor="middle">realtime chat</text>
-
-                    <!-- Arrows -->
-                    <path class="diag-arrow" d="M 230 186 L 290 186" marker-end="url(#arr3)"/>
-                    <path class="diag-arrow" d="M 385 242 L 385 270" marker-end="url(#arr3)"/>
-                    <path class="diag-arrow-dashed" d="M 480 160 C 510 140, 520 130, 540 130" marker-end="url(#arr3)"/>
-                    <path class="diag-arrow-dashed" d="M 480 200 L 540 210" marker-end="url(#arr3)"/>
-
-                    <!-- Direct client-to-zoom (because video is P2P via Zoom SDK) -->
-                    <path class="diag-arrow-dashed" d="M 150 140 C 200 60, 450 50, 600 100" marker-end="url(#arr3)"/>
-                    <text class="diag-note" x="380" y="62">direct client → Zoom (video)</text>
-                </svg>
-                <div class="diagram-caption">classic client/server, but video and chat handed off to managed services &mdash; so I could sleep</div>
-            </div>
-
-            <div class="case-details">
-                <div class="detail-block">
-                    <h4>The Problem</h4>
-                    <p>
-                        Pandemic lockdowns meant millions of people suddenly wanted to cook at home, and a lot of talented
-                        home cooks had time on their hands and something to teach. YouTube recipes aren't classes &mdash;
-                        there's no interaction, no scheduling, no way for a social cook to run a paid class with their own
-                        students. I wanted to build a dedicated platform where home cooks could monetize live cooking
-                        lessons. The constraint: it had to ship fast (the window was open <em>now</em>) and I was building
-                        it nights and weekends.
-                    </p>
-                </div>
-
-                <div class="detail-block">
-                    <h4>Approach</h4>
-                    <p>
-                        The tempting path was to build a WebRTC video stack from scratch. Rejected immediately &mdash; that's
-                        a full-time job for a team, not a side project. Same with building a real-time chat layer on raw
-                        WebSockets. The right move for a time-constrained MVP was to pick best-in-class managed services
-                        for the hard parts and focus my time on the domain-specific logic: class discovery, scheduling,
-                        host onboarding, and the mobile experience. I chose Zoom SDK for video and Firebase for chat
-                        because both were battle-tested and I could integrate them in days, not months.
-                    </p>
-                </div>
-
-                <div class="detail-block">
-                    <h4>Solution</h4>
-                    <p>
-                        Node.js + Express backend on Google Cloud with MongoDB for the application data, Python workers for
-                        background jobs like notifications and scheduling, an Android app as the primary client, Zoom SDK
-                        embedded for live class sessions, and Firebase for real-time chat during classes. Auth and session
-                        handling in the backend, but the heavy lifting (video frames, chat fan-out) stayed with the managed
-                        services.
-                    </p>
-                </div>
-
-                <div class="detail-block">
-                    <h4>Outcome</h4>
-                    <p>
-                        Kooklive shipped as a working MVP with real cooks running live classes. It was a side project
-                        rather than a funded startup, so I won't pretend we hit massive scale &mdash; the honest version is
-                        that it proved the product hypothesis end-to-end, gave me a ton of validated learning about managed
-                        service composition, and became a nice demo of what one person can ship on evenings and weekends
-                        when the primitives are chosen well.
-                    </p>
-                    <div class="metric-row">
-                        <div class="metric">
-                            <span class="metric-value">1</span>
-                            <span class="metric-label">Engineer (me)</span>
-                        </div>
-                        <div class="metric">
-                            <span class="metric-value">MVP</span>
-                            <span class="metric-label">Shipped end-to-end</span>
-                        </div>
-                        <div class="metric" style="justify-content: center;">
-                            <span class="metric-note">&ldquo;honest: side project scale&rdquo;</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="detail-block retro">
-                    <h4>What I'd Do Differently</h4>
-                    <p>
-                        I'd start on the web instead of Android-first. Mobile felt right for learners but Android-only cut
-                        my addressable audience in half and an iOS build from a solo dev was never going to happen. A
-                        responsive web client would have given me both platforms for the price of one. I'd also validate
-                        the monetization loop before building scheduling &mdash; I built the features I thought a class
-                        platform needed, rather than the features that proved people would actually pay.
-                    </p>
-                </div>
-            </div>
-
-            <div class="case-tags">
-                <span class="case-tag">Node.js</span>
-                <span class="case-tag">Express</span>
-                <span class="case-tag">MongoDB</span>
-                <span class="case-tag">Android</span>
-                <span class="case-tag">Zoom SDK</span>
-                <span class="case-tag">Firebase</span>
-                <span class="case-tag">GCP</span>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- Blog -->
-<section id="blog">
-    <div class="section-inner">
-        <div class="section-label">Writing</div>
-        <h2 class="section-title">Blog</h2>
-        <p class="section-subtitle">
-            Things I've figured out and wanted to write down &mdash; mostly about AI, SQL parsing, and
-            the occasional deep dive.
-        </p>
-        <div class="blog-grid">
-
-            <a href="blog/nl-to-sql-bird-findings.html" class="blog-card blog-card-featured fade-in">
-                <div class="blog-meta">
-                    <span class="blog-platform">Featured &middot; On this site</span>
-                    <span class="blog-date">Sep 2026</span>
-                </div>
-                <h3>Chasing the Last Few Points: What 50+ BIRD Runs Taught Me About NL-to-SQL Accuracy</h3>
-                <p>Taking a hybrid-retrieval text-to-SQL pipeline from 63% to ~72% execution accuracy with open-weight Gemma 4 and Qwen3 models (latest validated result: ~75% on BIRD mini-dev across Qwen3, Gemma 4 and DeepSeek): noise floors, prompt bugs, and why ensembles and LLM judges didn't pay.</p>
-                <span class="blog-read-more">
-                    Read article
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-            </a>
-
-            <a href="https://medium.com/@sasidharc/optimizing-prompts-for-ai-applications-using-textgrad-a-practical-guide-ab4cd71fa706" target="_blank" class="blog-card fade-in">
-                <div class="blog-meta">
-                    <span class="blog-platform">Medium</span>
-                    <span class="blog-date">Nov 2024</span>
-                </div>
-                <h3>Optimizing Prompts for AI Applications Using TextGrad: A Practical Guide</h3>
-                <p>A hands-on guide to using TextGrad for automated prompt optimization in AI applications, improving output quality through gradient-based techniques.</p>
-                <span class="blog-read-more">
-                    Read article
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-            </a>
-
-            <a href="https://medium.com/@sasidharc/finetuning-gpt-4o-mini-for-text-to-sql-dataset-5f68b4636147" target="_blank" class="blog-card fade-in">
-                <div class="blog-meta">
-                    <span class="blog-platform">Medium</span>
-                    <span class="blog-date">Jan 2025</span>
-                </div>
-                <h3>FineTuning GPT-4o Mini with Text-to-SQL Dataset</h3>
-                <p>Fine-tuning OpenAI's GPT-4o Mini for natural language to SQL generation using HuggingFace's Text-to-SQL dataset, with practical steps for dataset prep and training.</p>
-                <span class="blog-read-more">
-                    Read article
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-            </a>
-
-            <a href="https://medium.com/@sasidharc/build-sql-parser-using-antlr4-part1-2044916a8406" target="_blank" class="blog-card fade-in">
-                <div class="blog-meta">
-                    <span class="blog-platform">Medium</span>
-                    <span class="blog-date">Jul 2022</span>
-                </div>
-                <h3>Build SQL Parser Using ANTLR4 &mdash; Part 1</h3>
-                <p>Introduction to ANTLR as a language recognition tool for building parsers, covering grammar definitions and generating a working SQL parser from scratch.</p>
-                <span class="blog-read-more">
-                    Read article
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-            </a>
-
-            <a href="https://medium.com/@sasidharc/build-sql-parser-using-antlr4-part2-1f8cdb011721" target="_blank" class="blog-card fade-in">
-                <div class="blog-meta">
-                    <span class="blog-platform">Medium</span>
-                    <span class="blog-date">Jul 2022</span>
-                </div>
-                <h3>Build SQL Parser Using ANTLR4 &mdash; Part 2</h3>
-                <p>Integrating ANTLR runtime with Python for SQL parsing, covering visitor patterns, tree walking, and executing parsed SQL against real data.</p>
-                <span class="blog-read-more">
-                    Read article
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-            </a>
-
-        </div>
-
-        <div style="text-align: center; margin-top: 48px;">
-            <a href="https://medium.com/@sasidharc" target="_blank" class="btn btn-primary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
-                Follow on Medium
-            </a>
+        <div id="contact">
+            <h2 class="section">Contact</h2>
+            <ul class="contact-list">
+                <li><span>Email</span><a href="mailto:codersasi@gmail.com">codersasi@gmail.com</a></li>
+                <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/sasich" target="_blank" rel="noopener">linkedin.com/in/sasich</a></li>
+                <li><span>GitHub</span><a href="https://github.com/codersasi" target="_blank" rel="noopener">github.com/codersasi</a></li>
+                <li><span>Medium</span><a href="https://medium.com/@sasidharc" target="_blank" rel="noopener">medium.com/@sasidharc</a></li>
+                <li><span>Resume</span><a href="Sasidhar_Chintapalli_Resume.pdf" target="_blank" rel="noopener">PDF, 3 pages</a></li>
+            </ul>
         </div>
     </div>
 </section>
+</main>
 
-<!-- Footer -->
-<footer>
-    <div class="footer-inner">
-        <div class="footer-left">
-            <div class="footer-name">Sasidhar Chintapalli</div>
-            <div class="footer-links">
-                <a href="https://www.linkedin.com/in/sasich" target="_blank">LinkedIn</a>
-                <a href="https://github.com/codersasi" target="_blank">GitHub</a>
-                <a href="https://medium.com/@sasidharc" target="_blank">Medium</a>
-            </div>
-        </div>
-        <div class="footer-links">
-            <a href="Sasidhar_Chintapalli_Resume.pdf" download>Resume</a>
-            <a href="https://www.sasidhar.co.in" target="_blank">sasidhar.co.in</a>
-        </div>
-    </div>
+<footer class="site">
+    <div class="wrap"><span>&copy; 2026 Sasidhar Chintapalli</span><span>Bengaluru, India</span></div>
 </footer>
 
 <script>
-    // Navbar scroll effect
-    window.addEventListener('scroll', () => {
-        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 10);
-    });
-
-    // Mobile menu
-    document.getElementById('hamburger').addEventListener('click', () => {
-        document.getElementById('navLinks').classList.toggle('open');
-    });
-
-    document.querySelectorAll('.nav-links a').forEach(a => {
-        a.addEventListener('click', () => {
-            document.getElementById('navLinks').classList.remove('open');
+    (function () {
+        var btn = document.querySelector('.menu-btn'), nav = document.getElementById('primary-nav');
+        btn.addEventListener('click', function () {
+            var open = nav.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open);
         });
-    });
-
-    // Fade-in on scroll
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
+        nav.addEventListener('click', function (e) {
+            if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
         });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    })();
 </script>
-
 </body>
 </html>

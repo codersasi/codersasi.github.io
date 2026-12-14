@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kooklive: live cooking classes from home cooks · Sasidhar Chintapalli</title>
+<meta name="description" content="A solo-built MVP for live, paid cooking classes, built on managed video and chat services.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="site">
+    <div class="wrap">
+        <a href="../index.html" class="brand">Sasidhar Chintapalli</a>
+        <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+        <nav class="primary" id="primary-nav">
+            <a href="../index.html#work" aria-current="page">Work</a>
+            <a href="../index.html#experience">Experience</a>
+            <a href="../index.html#writing">Writing</a>
+            <a href="../advisory.html">Advisory</a>
+            <a href="../Sasidhar_Chintapalli_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+            <a href="../index.html#contact" class="cta">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wrap">
+    <div class="crumb"><a href="../index.html#work">Selected work</a> / Case study</div>
+
+    <div class="case-head">
+        <h1>Kooklive: live cooking classes from home cooks</h1>
+        <p class="lede">During the pandemic lockdowns many people wanted to learn to cook and many good home cooks had something to teach. Recorded recipes are not classes. I built a platform for live, scheduled, paid lessons on evenings and weekends.</p>
+        <dl class="facts">
+            <div><dt>Role</dt><dd>Solo builder</dd></div>
+            <div><dt>Type</dt><dd>Side project</dd></div>
+            <div><dt>Period</dt><dd>2020</dd></div>
+            <div><dt>Result</dt><dd>End-to-end MVP</dd></div>
+        </dl>
+    </div>
+
+    <div class="case-body">
+        <article class="prose">
+            <h2 id="context">Context</h2>
+<p>
+                Video recipes have no interaction, no scheduling and no way for a cook to run a paid class for
+                their own students. The window was open now, and I had nights and weekends to build in.
+            </p>
+
+            <h2 id="approach">Approach</h2>
+<p>
+                Building a WebRTC video stack or a real-time chat layer from scratch is a team's full-time job, not
+                a side project. I used proven managed services for the hard real-time parts, Zoom SDK for video and
+                Firebase for chat, and spent my own time on the product: class discovery, scheduling, host
+                onboarding and the mobile experience.
+            </p>
+
+            <h2 id="built">What we built</h2>
+<figure class="diagram">
+                <svg viewBox="0 0 640 232" width="100%" role="img" aria-label="Android client, Node.js backend on GCP, Zoom SDK for video and Firebase for chat" font-family="IBM Plex Sans, sans-serif" font-size="13">
+                    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/></marker></defs>
+                    <rect x="10" y="90" width="150" height="64" rx="3" fill="#fff" stroke="#111418"/>
+<text x="85.0" y="119.0" text-anchor="middle" font-weight="600" fill="#111418">Android app</text>
+<text x="85.0" y="137.0" text-anchor="middle" font-size="12" fill="#6b7280">learners + cooks</text>
+<path d="M160 122 L238 122" stroke="#6b7280" fill="none" marker-end="url(#a)"/>
+<rect x="240" y="80" width="180" height="84" rx="3" fill="#1f4e79" stroke="#1f4e79"/>
+<text x="330.0" y="111.0" text-anchor="middle" font-weight="600" fill="#fff">Node.js + Express</text>
+<text x="330.0" y="129.0" text-anchor="middle" font-size="12" fill="#d6e2ee">Python workers</text>
+<text x="330.0" y="144.0" text-anchor="middle" font-size="12" fill="#d6e2ee">MongoDB · Google Cloud</text>
+<path d="M420 105 L478 60" stroke="#6b7280" fill="none" marker-end="url(#a)"/>
+<path d="M420 140 L478 186" stroke="#6b7280" fill="none" marker-end="url(#a)"/>
+<rect x="480" y="30" width="150" height="60" rx="3" fill="#fff" stroke="#c9ccd1"/>
+<text x="555.0" y="57.0" text-anchor="middle" font-weight="600" fill="#111418">Zoom SDK</text>
+<text x="555.0" y="75.0" text-anchor="middle" font-size="12" fill="#6b7280">live class video</text>
+<rect x="480" y="160" width="150" height="60" rx="3" fill="#fff" stroke="#c9ccd1"/>
+<text x="555.0" y="187.0" text-anchor="middle" font-weight="600" fill="#111418">Firebase</text>
+<text x="555.0" y="205.0" text-anchor="middle" font-size="12" fill="#6b7280">real-time class chat</text>
+<path d="M85 90 C 85 44, 380 38, 478 54" stroke="#6b7280" fill="none" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<text x="270" y="22" text-anchor="middle" font-size="12" fill="#6b7280">client joins video directly</text>
+                </svg>
+                <figcaption>Figure 1. The hard real-time parts went to managed services; my time went into the product.</figcaption>
+            </figure>
+            <p>
+                A Node.js and Express backend on Google Cloud with MongoDB for application data, Python workers for
+                notifications and scheduling, and an Android app as the main client. Zoom SDK runs the live
+                sessions and Firebase handles chat during classes. Auth and sessions stay in the backend; video and
+                chat fan-out stay with the managed services.
+            </p>
+
+            <h2 id="results">Results</h2>
+<p>
+                Kooklive shipped as a working MVP with real cooks running live classes. It was a side project, not
+                a funded startup, and it did not reach large scale. It did prove the product end to end and showed
+                how much one engineer can ship when the building blocks are chosen well.
+            </p>
+
+            <h2 id="retro">Looking back</h2>
+<p>
+                I would start with a responsive web client instead of Android only, which cut the audience roughly
+                in half; a solo iOS build was never going to happen. I would also validate that people would pay
+                before building scheduling features.
+            </p>
+        </article>
+
+        <aside class="side">
+            <h4>On this page</h4>
+            <ul>
+                <li><a href="#context">Context</a></li>
+                <li><a href="#approach">Approach</a></li>
+                <li><a href="#built">What we built</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#retro">Looking back</a></li>
+            </ul>
+            <h4>Stack</h4>
+            <ul>
+                <li>Node.js + Express</li>
+                <li>MongoDB</li>
+                <li>Python workers</li>
+                <li>Android</li>
+                <li>Zoom SDK · Firebase</li>
+                <li>Google Cloud</li>
+            </ul>
+        </aside>
+    </div>
+
+    <div class="next">
+        <a href="etl-migration.html" class="link">← Previous: Legacy ETL migration</a>
+        <a href="../index.html#work" class="link">All work →</a>
+    </div>
+</main>
+
+<footer class="site">
+    <div class="wrap"><span>&copy; 2026 Sasidhar Chintapalli</span><span>Bengaluru, India</span></div>
+</footer>
+
+<script>
+    (function () {
+        var btn = document.querySelector('.menu-btn'), nav = document.getElementById('primary-nav');
+        btn.addEventListener('click', function () {
+            var open = nav.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open);
+        });
+        nav.addEventListener('click', function (e) {
+            if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+        });
+    })();
+</script>
+</body>
+</html>

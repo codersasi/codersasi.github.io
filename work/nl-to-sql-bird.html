@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NL-to-SQL at ~75% on BIRD with open-weight models · Sasidhar Chintapalli</title>
+<meta name="description" content="Taking a hybrid-retrieval text-to-SQL pipeline from 63.4% to ~75% execution accuracy on BIRD mini-dev with Qwen3, Gemma 4 and DeepSeek.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="site">
+    <div class="wrap">
+        <a href="../index.html" class="brand">Sasidhar Chintapalli</a>
+        <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="primary-nav">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+        <nav class="primary" id="primary-nav">
+            <a href="../index.html#work" aria-current="page">Work</a>
+            <a href="../index.html#experience">Experience</a>
+            <a href="../index.html#writing">Writing</a>
+            <a href="../advisory.html">Advisory</a>
+            <a href="../Sasidhar_Chintapalli_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+            <a href="../index.html#contact" class="cta">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wrap">
+    <div class="crumb"><a href="../index.html#work">Selected work</a> / Case study</div>
+
+    <div class="case-head">
+        <h1>NL-to-SQL at ~75% on BIRD with open-weight models</h1>
+        <p class="lede">The Data Analyst Agent answers business questions by writing SQL. Getting that SQL right with open-weight models came down to better retrieval, honest measurement, and removing more than we added.</p>
+        <dl class="facts">
+            <div><dt>Role</dt><dd>Architecture lead</dd></div>
+            <div><dt>Company</dt><dd>Uniphore</dd></div>
+            <div><dt>Period</dt><dd>2026</dd></div>
+            <div><dt>Result</dt><dd>~75% EX, BIRD mini-dev</dd></div>
+        </dl>
+    </div>
+
+    <div class="case-body">
+        <article class="prose">
+            <h2 id="context">Context</h2>
+<p>
+                An agent that writes plausible but wrong SQL is worse than no agent at all. On the BIRD benchmark
+                the first clean baseline was 63.4% execution accuracy. The model added filters nobody asked for,
+                missed the bridge table in three-way joins, and a critic step was quietly rewriting correct
+                queries into wrong ones. The constraint that made it interesting: open-weight models only.
+            </p>
+
+            <h2 id="approach">Approach</h2>
+<p>
+                The obvious moves were a bigger model, or an ensemble of agents with an LLM judge. I measured the
+                ensemble first: the two agents agreed on 97.8% of questions, so even a perfect judge had only about
+                1.6 points of headroom. We went the other way: fix what the model sees, and stop the pipeline from
+                undoing correct answers.
+            </p>
+            <p>
+                Before trusting any result I measured the noise. About 7% of questions flip between two runs of
+                the identical configuration, so any change under roughly 1.5 points is not a signal.
+            </p>
+
+            <h2 id="built">What we built</h2>
+<p>
+                A hybrid retrieval pipeline (LSH value matching, pgvector and Postgres full-text, fused with
+                reciprocal rank fusion and reranked by a cross-encoder) plus pairwise shortest paths over a Kuzu
+                foreign-key graph to recover bridge tables. Compact, anchor-first context instead of full schemas.
+                A layered prompt with no contradictory rules. A deterministic draft-and-verify gate instead of an
+                LLM judge, with healing limited to syntax errors.
+            </p>
+            <figure class="diagram">
+                <svg viewBox="0 0 640 300" width="100%" role="img" aria-label="NL-to-SQL pipeline: retrieval, generation, deterministic verification, evaluation harness" font-family="IBM Plex Sans, sans-serif" font-size="13">
+                    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b7280"/></marker></defs>
+                    <rect x="10" y="20" width="130" height="64" rx="3" fill="#fff" stroke="#c9ccd1"/>
+<text x="75.0" y="49.0" text-anchor="middle" font-weight="600" fill="#111418">Question</text>
+<text x="75.0" y="67.0" text-anchor="middle" font-size="12" fill="#6b7280">values, intent</text>
+<path d="M140 52 L168 52" stroke="#6b7280" fill="none" marker-end="url(#a)"/>
+<rect x="170" y="10" width="260" height="84" rx="3" fill="#fff" stroke="#c9ccd1"/>
+<text x="300.0" y="33.0" text-anchor="middle" font-weight="600" fill="#111418">Hybrid retrieval</text>
+<text x="300.0" y="51.0" text-anchor="middle" font-size="12" fill="#6b7280">LSH values · pgvector · full-text</text>
+<text x="300.0" y="66.0" text-anchor="middle" font-size="12" fill="#6b7280">RRF fusion + cross-encoder rerank</text>
+<text x="300.0" y="81.0" text-anchor="middle" font-size="12" fill="#6b7280">Kuzu FK shortest paths</text>
+<path d="M430 52 L458 52" stroke="#6b7280" fill="none" marker-end="url(#a)"/>
+<rect x="460" y="20" width="170" height="64" rx="3" fill="#1f4e79" stroke="#1f4e79"/>
+<text x="545.0" y="49.0" text-anchor="middle" font-weight="600" fill="#fff">Generate SQL</text>
+<text x="545.0" y="67.0" text-anchor="middle" font-size="12" fill="#d6e2ee">open-weight LLM</text>
+<path d="M545 84 L545 158" stroke="#6b7280" fill="none" marker-end="url(#a)"/>
+<rect x="440" y="160" width="190" height="64" rx="3" fill="#fff" stroke="#111418"/>
+<text x="535.0" y="189.0" text-anchor="middle" font-weight="600" fill="#111418">Draft + verify gate</text>
+<text x="535.0" y="207.0" text-anchor="middle" font-size="12" fill="#6b7280">bind, execute, ground</text>
+<path d="M440 192 L322 192" stroke="#6b7280" fill="none" stroke-dasharray="4 4" marker-end="url(#a)"/>
+<rect x="130" y="160" width="190" height="64" rx="3" fill="#eef2f6" stroke="#111418"/>
+<text x="225.0" y="189.0" text-anchor="middle" font-weight="600" fill="#111418">Evaluation harness</text>
+<text x="225.0" y="207.0" text-anchor="middle" font-size="12" fill="#3d434b">noise floor, flip analysis</text>
+<text x="225" y="260" text-anchor="middle" font-size="12" fill="#6b7280">every change measured question by question</text>
+<text x="535" y="260" text-anchor="middle" font-size="12" fill="#6b7280">healing limited to syntax errors</text>
+                </svg>
+                <figcaption>Figure 1. Retrieve narrowly, generate once, check deterministically, measure everything.</figcaption>
+            </figure>
+            <p>
+                Every change went through a tiered harness: offline replay, a smoke subset, targeted questions,
+                then full paired runs with per-question flip analysis.
+            </p>
+
+            <h2 id="results">Results</h2>
+<ul>
+                <li><strong>~75% execution accuracy on BIRD mini-dev</strong>, up from a 63.4% baseline.</li>
+                <li>Validated across three open-weight model families: Qwen3, Gemma 4 and DeepSeek.</li>
+                <li>No fine-tuning. The ensemble, the LLM judge and the multi-agent setup were removed on the way up.</li>
+            </ul>
+            <p>
+                The full write-up, <a href="../blog/nl-to-sql-bird-findings.html">eight findings from 50+ benchmark
+                runs</a>, walks through the climb from 63% to ~72% in detail.
+            </p>
+
+            <h2 id="retro">Looking back</h2>
+<p>
+                Measure the noise floor on day one, with two identical full runs before any experiment. I spent
+                weeks chasing 0.6-point wins that were noise. I would also compute the oracle ceiling before building
+                any ensemble, and log per-question telemetry from the start; it turns "did this help?" from a
+                statistics problem into a lookup.
+            </p>
+        </article>
+
+        <aside class="side">
+            <h4>On this page</h4>
+            <ul>
+                <li><a href="#context">Context</a></li>
+                <li><a href="#approach">Approach</a></li>
+                <li><a href="#built">What we built</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#retro">Looking back</a></li>
+            </ul>
+            <h4>Stack</h4>
+            <ul>
+                <li>Postgres full-text + pgvector</li>
+                <li>LSH value matching</li>
+                <li>RRF + cross-encoder rerank</li>
+                <li>Kuzu graph</li>
+                <li>Qwen3 · Gemma 4 · DeepSeek</li>
+                <li>BIRD EX evaluation harness</li>
+            </ul>
+            <h4>Read more</h4>
+            <ul>
+                <li><a href="../blog/nl-to-sql-bird-findings.html">What 50+ BIRD runs taught me</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <div class="next">
+        <a href="semantic-layer.html" class="link">← Previous: AI-first semantic layer</a>
+        <a href="etl-migration.html" class="link">Next: Legacy ETL migration →</a>
+    </div>
+</main>
+
+<footer class="site">
+    <div class="wrap"><span>&copy; 2026 Sasidhar Chintapalli</span><span>Bengaluru, India</span></div>
+</footer>
+
+<script>
+    (function () {
+        var btn = document.querySelector('.menu-btn'), nav = document.getElementById('primary-nav');
+        btn.addEventListener('click', function () {
+            var open = nav.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open);
+        });
+        nav.addEventListener('click', function (e) {
+            if (e.target.tagName === 'A') { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+        });
+    })();
+</script>
+</body>
+</html>

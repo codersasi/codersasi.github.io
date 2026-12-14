@@ -5,21 +5,28 @@ Personal website and portfolio for Sasidhar Chintapalli — hosted on GitHub Pag
 ## Structure
 
 ```
-├── index.html                        # Single-page site (Hero, Projects, Blog)
+├── index.html                        # Home: hero, selected work, experience, writing, advisory, contact
+├── advisory.html                     # Advisory and freelance services
+├── work/                             # One page per case study
+│   ├── semantic-layer.html
+│   ├── nl-to-sql-bird.html
+│   ├── etl-migration.html
+│   └── kooklive.html
+├── blog/nl-to-sql-bird-findings.html # Long-form article
+├── assets/site.css                   # Shared design system (all pages)
 ├── Sasidhar_Chintapalli_Resume.docx  # Resume source (edit this)
 ├── Sasidhar_Chintapalli_Resume.pdf   # Resume the site links to (generated)
 ├── scripts/build_resume_pdf.py       # Regenerates the PDF from the .docx
-├── favicon.svg                       # Site icon
-├── CNAME                             # Custom domain → sasidhar.co.in
-├── .gitignore
-└── README.md
+├── favicon.svg
+└── CNAME                             # Custom domain → sasidhar.co.in
 ```
 
-## Sections
+## Design
 
-- **Hero** — Introduction with links to projects, blog, and resume
-- **Projects** — Open-source work on GitHub (pocketsDB, simple_datagen)
-- **Blog** — Articles published on [Medium](https://medium.com/@sasidharc)
+All pages share `assets/site.css`: IBM Plex Sans for the interface, Source Serif 4 for long-form
+text, near-black text on a very light blue-grey background (`#f8fafc`) with one accent colour
+(`#1f4e79`). No frameworks or build step; every page is static HTML. The header, footer and
+mobile-menu script are repeated in each page, so change them everywhere when you edit one.
 
 ## Links
 
